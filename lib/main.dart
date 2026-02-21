@@ -1,3 +1,5 @@
+import 'package:dayschallenge/pages/home_page.dart';
+import 'package:dayschallenge/pages/login_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -5,17 +7,19 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Material(
-        child: Center(
-          child: Container(
-            child: Text('Welcome to 30 days of flutter'),
-          ),
-        ),
-      ),
+      // home: HomePage(),
+      themeMode: ThemeMode.dark,
+      darkTheme: ThemeData(brightness: Brightness.dark),
+
+      initialRoute: "/home",
+      routes: {
+        "/": (context) => LoginPage(),
+        "/home": (context) => HomePage(),
+        "/login": (context) => LoginPage(),
+      },
     );
   }
 }
